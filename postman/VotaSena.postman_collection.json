@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "VotaSena API - CRUD",
+    "description": "Colección para probar la API Django de VotaSena. Configure server como http://127.0.0.1:8000/api.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "server", "value": "http://127.0.0.1:8000/api" },
+    { "key": "id", "value": "05" }
+  ],
+  "item": [
+    {
+      "name": "ubicacion",
+      "item": [
+        {
+          "name": "departamentos",
+          "item": [
+            { "name": "Listar departamentos", "request": { "method": "GET", "url": { "raw": "{{server}}/ubicacion/departamentos/", "host": ["{{server}}"], "path": ["ubicacion", "departamentos", ""] } } },
+            { "name": "Crear departamento", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"id_departamento\": \"05\",\n  \"nombre_departamento\": \"Antioquia\"\n}"}, "url": {"raw":"{{server}}/ubicacion/departamentos/","host":["{{server}}"],"path":["ubicacion","departamentos",""]} } },
+            { "name": "Consultar departamento", "request": { "method": "GET", "url": { "raw":"{{server}}/ubicacion/departamentos/{{id}}/","host":["{{server}}"],"path":["ubicacion","departamentos","{{id}}",""]} } },
+            { "name": "Editar departamento", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "body":{"mode":"raw","raw":"{\n  \"id_departamento\": \"05\",\n  \"nombre_departamento\": \"Antioquia\"\n}"}, "url":{"raw":"{{server}}/ubicacion/departamentos/{{id}}/","host":["{{server}}"],"path":["ubicacion","departamentos","{{id}}",""]} } },
+            { "name": "Eliminar departamento", "request": { "method":"DELETE", "url":{"raw":"{{server}}/ubicacion/departamentos/{{id}}/","host":["{{server}}"],"path":["ubicacion","departamentos","{{id}}",""]} } }
+          ]
+        },
+        {
+          "name": "municipios",
+          "item": [
+            { "name":"Listar municipios", "request":{"method":"GET","url":{"raw":"{{server}}/ubicacion/municipios/","host":["{{server}}"],"path":["ubicacion","municipios",""]}}},
+            { "name":"Crear municipio", "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_municipio\": \"05001\",\n  \"nombre_municipio\": \"Medellin\",\n  \"id_departamento\": \"05\"\n}"},"url":{"raw":"{{server}}/ubicacion/municipios/","host":["{{server}}"],"path":["ubicacion","municipios",""]}}},
+            { "name":"Consultar municipio", "request":{"method":"GET","url":{"raw":"{{server}}/ubicacion/municipios/{{id}}/","host":["{{server}}"],"path":["ubicacion","municipios","{{id}}",""]}}},
+            { "name":"Editar municipio", "request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_municipio\": \"05001\",\n  \"nombre_municipio\": \"Medellin\",\n  \"id_departamento\": \"05\"\n}"},"url":{"raw":"{{server}}/ubicacion/municipios/{{id}}/","host":["{{server}}"],"path":["ubicacion","municipios","{{id}}",""]}}},
+            { "name":"Eliminar municipio", "request":{"method":"DELETE","url":{"raw":"{{server}}/ubicacion/municipios/{{id}}/","host":["{{server}}"],"path":["ubicacion","municipios","{{id}}",""]}}}
+          ]
+        }
+      ]
+    },
+    {
+      "name":"institucional",
+      "item":[
+        {"name":"bienestar","item":[
+          {"name":"Listar bienestar","request":{"method":"GET","url":"{{server}}/institucional/bienestar/"}},
+          {"name":"Crear bienestar","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_bienestar\": \"B001\",\n  \"area_encargada\": \"Bienestar al Aprendiz\",\n  \"descripcion\": \"Acompanamiento integral\"\n}"},"url":"{{server}}/institucional/bienestar/"}},
+          {"name":"Consultar bienestar","request":{"method":"GET","url":"{{server}}/institucional/bienestar/{{id}}/"}},
+          {"name":"Editar bienestar","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_bienestar\": \"B001\",\n  \"area_encargada\": \"Bienestar al Aprendiz\",\n  \"descripcion\": \"Descripcion actualizada\"\n}"},"url":"{{server}}/institucional/bienestar/{{id}}/"}},
+          {"name":"Eliminar bienestar","request":{"method":"DELETE","url":"{{server}}/institucional/bienestar/{{id}}/"}}
+        ]},
+        {"name":"centros-formacion","item":[
+          {"name":"Listar centros","request":{"method":"GET","url":"{{server}}/institucional/centros-formacion/"}},
+          {"name":"Crear centro","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"nit\": \"900123456-1\",\n  \"nombre\": \"Centro de Servicios\",\n  \"correo\": \"centro@sena.edu.co\",\n  \"id_municipio\": \"05001\"\n}"},"url":"{{server}}/institucional/centros-formacion/"}},
+          {"name":"Consultar centro","request":{"method":"GET","url":"{{server}}/institucional/centros-formacion/{{id}}/"}},
+          {"name":"Editar centro","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"nit\": \"900123456-1\",\n  \"nombre\": \"Centro de Servicios Actualizado\",\n  \"correo\": \"centro@sena.edu.co\",\n  \"id_municipio\": \"05001\"\n}"},"url":"{{server}}/institucional/centros-formacion/{{id}}/"}},
+          {"name":"Eliminar centro","request":{"method":"DELETE","url":"{{server}}/institucional/centros-formacion/{{id}}/"}}
+        ]},
+        {"name":"sedes","item":[
+          {"name":"Listar sedes","request":{"method":"GET","url":"{{server}}/institucional/sedes/"}},
+          {"name":"Crear sede","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_sede\": \"S001\",\n  \"nombre_sede\": \"Sede Principal\",\n  \"direccion_sede\": \"Calle 51 No. 57-70\",\n  \"telefono\": \"6045461500\",\n  \"nit\": \"900123456-1\",\n  \"id_bienestar\": \"B001\"\n}"},"url":"{{server}}/institucional/sedes/"}},
+          {"name":"Consultar sede","request":{"method":"GET","url":"{{server}}/institucional/sedes/{{id}}/"}},
+          {"name":"Editar sede","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_sede\": \"S001\",\n  \"nombre_sede\": \"Sede Principal Actualizada\",\n  \"direccion_sede\": \"Calle 51 No. 57-70\",\n  \"telefono\": \"6045461500\",\n  \"nit\": \"900123456-1\",\n  \"id_bienestar\": \"B001\"\n}"},"url":"{{server}}/institucional/sedes/{{id}}/"}},
+          {"name":"Eliminar sede","request":{"method":"DELETE","url":"{{server}}/institucional/sedes/{{id}}/"}}
+        ]}
+      ]
+    },
+    {
+      "name":"academico",
+      "item":[
+        {"name":"programas-formacion","item":[
+          {"name":"Listar programas","request":{"method":"GET","url":"{{server}}/academico/programas-formacion/"}},
+          {"name":"Crear programa","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_programa\": \"ADSO001\",\n  \"nombre_programa\": \"Analisis y Desarrollo de Software\",\n  \"nivel_formacion\": \"Tecnologo\"\n}"},"url":"{{server}}/academico/programas-formacion/"}},
+          {"name":"Consultar programa","request":{"method":"GET","url":"{{server}}/academico/programas-formacion/{{id}}/"}},
+          {"name":"Editar programa","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_programa\": \"ADSO001\",\n  \"nombre_programa\": \"Analisis y Desarrollo de Software Actualizado\",\n  \"nivel_formacion\": \"Tecnologo\"\n}"},"url":"{{server}}/academico/programas-formacion/{{id}}/"}},
+          {"name":"Eliminar programa","request":{"method":"DELETE","url":"{{server}}/academico/programas-formacion/{{id}}/"}}
+        ]},
+        {"name":"programas-sede","item":[
+          {"name":"Listar programas por sede","request":{"method":"GET","url":"{{server}}/academico/programas-sede/"}},
+          {"name":"Crear programa por sede","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_programa\": \"ADSO001\",\n  \"codigo_sede\": \"S001\"\n}"},"url":"{{server}}/academico/programas-sede/"}},
+          {"name":"Consultar programa por sede","request":{"method":"GET","url":"{{server}}/academico/programas-sede/{{id}}/"}},
+          {"name":"Editar programa por sede","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"codigo_programa\": \"ADSO001\",\n  \"codigo_sede\": \"S001\"\n}"},"url":"{{server}}/academico/programas-sede/{{id}}/"}},
+          {"name":"Eliminar programa por sede","request":{"method":"DELETE","url":"{{server}}/academico/programas-sede/{{id}}/"}}
+        ]},
+        {"name":"jornadas","item":[
+          {"name":"Listar jornadas","request":{"method":"GET","url":"{{server}}/academico/jornadas/"}},
+          {"name":"Crear jornada","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_jornada\": \"J001\",\n  \"nombre_jornada\": \"Diurna\"\n}"},"url":"{{server}}/academico/jornadas/"}},
+          {"name":"Consultar jornada","request":{"method":"GET","url":"{{server}}/academico/jornadas/{{id}}/"}},
+          {"name":"Editar jornada","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_jornada\": \"J001\",\n  \"nombre_jornada\": \"Nocturna\"\n}"},"url":"{{server}}/academico/jornadas/{{id}}/"}},
+          {"name":"Eliminar jornada","request":{"method":"DELETE","url":"{{server}}/academico/jornadas/{{id}}/"}}
+        ]},
+        {"name":"roles","item":[
+          {"name":"Listar roles","request":{"method":"GET","url":"{{server}}/academico/roles/"}},
+          {"name":"Crear rol","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_rol\": \"R001\",\n  \"nombre_rol\": \"Aprendiz\"\n}"},"url":"{{server}}/academico/roles/"}},
+          {"name":"Consultar rol","request":{"method":"GET","url":"{{server}}/academico/roles/{{id}}/"}},
+          {"name":"Editar rol","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_rol\": \"R001\",\n  \"nombre_rol\": \"Aprendiz activo\"\n}"},"url":"{{server}}/academico/roles/{{id}}/"}},
+          {"name":"Eliminar rol","request":{"method":"DELETE","url":"{{server}}/academico/roles/{{id}}/"}}
+        ]},
+        {"name":"fichas","item":[
+          {"name":"Listar fichas","request":{"method":"GET","url":"{{server}}/academico/fichas/"}},
+          {"name":"Crear ficha","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"numero_ficha\": \"2876543\",\n  \"fecha_inicio\": \"2026-01-15\",\n  \"fecha_fin\": \"2027-01-15\",\n  \"id_jornada\": \"J001\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_rol\": \"R001\"\n}"},"url":"{{server}}/academico/fichas/"}},
+          {"name":"Consultar ficha","request":{"method":"GET","url":"{{server}}/academico/fichas/{{id}}/"}},
+          {"name":"Editar ficha","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"numero_ficha\": \"2876543\",\n  \"fecha_inicio\": \"2026-01-15\",\n  \"fecha_fin\": \"2027-01-30\",\n  \"id_jornada\": \"J001\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_rol\": \"R001\"\n}"},"url":"{{server}}/academico/fichas/{{id}}/"}},
+          {"name":"Eliminar ficha","request":{"method":"DELETE","url":"{{server}}/academico/fichas/{{id}}/"}}
+        ]}
+      ]
+    },
+    {
+      "name":"usuarios",
+      "item":[
+        {"name":"personas","item":[
+          {"name":"Listar personas","request":{"method":"GET","url":"{{server}}/usuarios/personas/"}},
+          {"name":"Crear persona","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Juan\",\n  \"nombre_s\": \"Carlos\",\n  \"apellido_p\": \"Perez\",\n  \"apellido_s\": \"Gomez\",\n  \"correo_institucional\": \"juan.perez@sena.edu.co\",\n  \"correo_personal\": \"juan.perez@gmail.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3001234567\",\n  \"fecha_nacimiento\": \"2000-05-10\",\n  \"direccion\": \"Calle 51 No. 57-70\",\n  \"foto\": null,\n  \"codigo_sede\": \"S001\",\n  \"id_rol\": \"R001\",\n  \"id_bienestar\": \"B001\",\n  \"id_comite\": \"C001\",\n  \"uuid_lista\": null\n}"},"url":"{{server}}/usuarios/personas/"}},
+          {"name":"Consultar persona","request":{"method":"GET","url":"{{server}}/usuarios/personas/{{id}}/"}},
+          {"name":"Editar persona","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"tipo_documento\": \"CC\",\n  \"nombre_p\": \"Juan Carlos\",\n  \"apellido_p\": \"Perez\",\n  \"correo_institucional\": \"juan.perez@sena.edu.co\",\n  \"correo_personal\": \"juan.perez@gmail.com\",\n  \"ciudad_residencia\": \"Medellin\",\n  \"telefono\": \"3001234567\",\n  \"fecha_nacimiento\": \"2000-05-10\",\n  \"direccion\": \"Calle 51 No. 57-70\",\n  \"foto\": null,\n  \"codigo_sede\": \"S001\",\n  \"id_rol\": \"R001\",\n  \"id_bienestar\": \"B001\",\n  \"id_comite\": \"C001\",\n  \"uuid_lista\": null\n}"},"url":"{{server}}/usuarios/personas/{{id}}/"}},
+          {"name":"Eliminar persona","request":{"method":"DELETE","url":"{{server}}/usuarios/personas/{{id}}/"}}
+        ]},
+        {"name":"aprendices","item":[
+          {"name":"Listar aprendices","request":{"method":"GET","url":"{{server}}/usuarios/aprendices/"}},
+          {"name":"Crear aprendiz","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"estado\": true,\n  \"numero_ficha\": \"2876543\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_voto\": null\n}"},"url":"{{server}}/usuarios/aprendices/"}},
+          {"name":"Consultar aprendiz","request":{"method":"GET","url":"{{server}}/usuarios/aprendices/{{id}}/"}},
+          {"name":"Editar aprendiz","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"estado\": false,\n  \"numero_ficha\": \"2876543\",\n  \"codigo_programa\": \"ADSO001\",\n  \"id_voto\": null\n}"},"url":"{{server}}/usuarios/aprendices/{{id}}/"}},
+          {"name":"Eliminar aprendiz","request":{"method":"DELETE","url":"{{server}}/usuarios/aprendices/{{id}}/"}}
+        ]},
+        {"name":"candidatos","item":[
+          {"name":"Listar candidatos","request":{"method":"GET","url":"{{server}}/usuarios/candidatos/"}},
+          {"name":"Crear candidato","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"tipo_postulacion\": \"Representante\",\n  \"propuestas\": \"Fortalecer la participacion de los aprendices.\"\n}"},"url":"{{server}}/usuarios/candidatos/"}},
+          {"name":"Consultar candidato","request":{"method":"GET","url":"{{server}}/usuarios/candidatos/{{id}}/"}},
+          {"name":"Editar candidato","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"num_documento\": \"1000000001\",\n  \"tipo_postulacion\": \"Representante principal\",\n  \"propuestas\": \"Propuesta actualizada.\"\n}"},"url":"{{server}}/usuarios/candidatos/{{id}}/"}},
+          {"name":"Eliminar candidato","request":{"method":"DELETE","url":"{{server}}/usuarios/candidatos/{{id}}/"}}
+        ]}
+      ]
+    },
+    {
+      "name":"elecciones",
+      "item":[
+        {"name":"elecciones","item":[
+          {"name":"Listar elecciones","request":{"method":"GET","url":"{{server}}/elecciones/elecciones/"}},
+          {"name":"Crear eleccion","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_eleccion\": \"ELEC001\",\n  \"tipo_eleccion\": \"Representante de aprendices\",\n  \"fecha_inicio_eleccion\": \"2026-03-01\",\n  \"fecha_fin_eleccion\": \"2026-03-15\",\n  \"estado\": true,\n  \"descripcion\": \"Eleccion del representante de aprendices\",\n  \"id_bienestar\": \"B001\",\n  \"id_rol\": \"R001\"\n}"},"url":"{{server}}/elecciones/elecciones/"}},
+          {"name":"Consultar eleccion","request":{"method":"GET","url":"{{server}}/elecciones/elecciones/{{id}}/"}},
+          {"name":"Editar eleccion","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_eleccion\": \"ELEC001\",\n  \"tipo_eleccion\": \"Representante de aprendices\",\n  \"fecha_inicio_eleccion\": \"2026-03-01\",\n  \"fecha_fin_eleccion\": \"2026-03-20\",\n  \"estado\": false,\n  \"descripcion\": \"Eleccion cerrada\",\n  \"id_bienestar\": \"B001\",\n  \"id_rol\": \"R001\"\n}"},"url":"{{server}}/elecciones/elecciones/{{id}}/"}},
+          {"name":"Eliminar eleccion","request":{"method":"DELETE","url":"{{server}}/elecciones/elecciones/{{id}}/"}}
+        ]},
+        {"name":"listas","item":[
+          {"name":"Listar listas","request":{"method":"GET","url":"{{server}}/elecciones/listas/"}},
+          {"name":"Crear lista","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"uuid\": \"LISTA001\",\n  \"tipo_lista\": \"Principal\",\n  \"id_clave\": \"CLAVE001\",\n  \"valor\": \"Lista Innovacion SENA\",\n  \"descripcion\": \"Propuesta de representacion estudiantil\"\n}"},"url":"{{server}}/elecciones/listas/"}},
+          {"name":"Consultar lista","request":{"method":"GET","url":"{{server}}/elecciones/listas/{{id}}/"}},
+          {"name":"Editar lista","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"uuid\": \"LISTA001\",\n  \"tipo_lista\": \"Alternativa\",\n  \"id_clave\": \"CLAVE001\",\n  \"valor\": \"Lista Innovacion SENA\",\n  \"descripcion\": \"Descripcion actualizada\"\n}"},"url":"{{server}}/elecciones/listas/{{id}}/"}},
+          {"name":"Eliminar lista","request":{"method":"DELETE","url":"{{server}}/elecciones/listas/{{id}}/"}}
+        ]},
+        {"name":"actas","item":[
+          {"name":"Listar actas","request":{"method":"GET","url":"{{server}}/elecciones/actas/"}},
+          {"name":"Crear acta","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_acta\": \"ACTA001\",\n  \"descripcion_acta\": \"Acta de apertura de la eleccion\",\n  \"id_eleccion\": \"ELEC001\"\n}"},"url":"{{server}}/elecciones/actas/"}},
+          {"name":"Consultar acta","request":{"method":"GET","url":"{{server}}/elecciones/actas/{{id}}/"}},
+          {"name":"Editar acta","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_acta\": \"ACTA001\",\n  \"descripcion_acta\": \"Acta actualizada\",\n  \"id_eleccion\": \"ELEC001\"\n}"},"url":"{{server}}/elecciones/actas/{{id}}/"}},
+          {"name":"Eliminar acta","request":{"method":"DELETE","url":"{{server}}/elecciones/actas/{{id}}/"}}
+        ]},
+        {"name":"comites","item":[
+          {"name":"Listar comites","request":{"method":"GET","url":"{{server}}/elecciones/comites/"}},
+          {"name":"Crear comite","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_comite\": \"C001\",\n  \"estado_comite\": true,\n  \"numero_miembros\": 5,\n  \"id_acta\": \"ACTA001\"\n}"},"url":"{{server}}/elecciones/comites/"}},
+          {"name":"Consultar comite","request":{"method":"GET","url":"{{server}}/elecciones/comites/{{id}}/"}},
+          {"name":"Editar comite","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_comite\": \"C001\",\n  \"estado_comite\": false,\n  \"numero_miembros\": 5,\n  \"id_acta\": \"ACTA001\"\n}"},"url":"{{server}}/elecciones/comites/{{id}}/"}},
+          {"name":"Eliminar comite","request":{"method":"DELETE","url":"{{server}}/elecciones/comites/{{id}}/"}}
+        ]},
+        {"name":"votos","item":[
+          {"name":"Listar votos","request":{"method":"GET","url":"{{server}}/elecciones/votos/"}},
+          {"name":"Crear voto","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_voto\": \"VOTO001\",\n  \"fecha_voto\": \"2026-03-05\",\n  \"id_eleccion\": \"ELEC001\"\n}"},"url":"{{server}}/elecciones/votos/"}},
+          {"name":"Consultar voto","request":{"method":"GET","url":"{{server}}/elecciones/votos/{{id}}/"}},
+          {"name":"Editar voto","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"id_voto\": \"VOTO001\",\n  \"fecha_voto\": \"2026-03-06\",\n  \"id_eleccion\": \"ELEC001\"\n}"},"url":"{{server}}/elecciones/votos/{{id}}/"}},
+          {"name":"Eliminar voto","request":{"method":"DELETE","url":"{{server}}/elecciones/votos/{{id}}/"}}
+        ]}
+      ]
+    }
+  ]
+}
